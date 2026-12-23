@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/blink, ajustes de Windows para FiveM</title>
+<meta name="description" content="Ajustes de Windows para FiveM en un solo programa. Los pones con un botón y los quitas con otro.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://certifiedmodder.github.io/blink/">
+<meta property="og:title" content="/blink">
+<meta property="og:description" content="Ajustes de Windows para FiveM en un solo programa. Los pones con un botón y los quitas con otro.">
+<meta property="og:image" content="https://certifiedmodder.github.io/blink/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Syne; src: url("Syne-ExtraBold.ttf"); font-weight: 800; font-display: swap; }
+:root {
+  --negro: #000; --blanco: #fff; --gris: #9a9a9a; --borde: #5a5a5a; --linea: #242424;
+  --salida: cubic-bezier(.23,1,.32,1); --cruce: cubic-bezier(.77,0,.175,1); --suave: cubic-bezier(.33,1,.68,1);
+  --lado: clamp(20px, 5vw, 64px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--negro); color: var(--blanco); -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blanco); outline-offset: 4px; }
+.ancho { max-width: 1120px; margin-inline: auto; padding-inline: var(--lado); }
+h2 { font: 800 clamp(26px, 3.4vw, 40px)/1.12 Syne, "Segoe UI", sans-serif; text-wrap: balance; }
+p { max-width: 60ch; text-wrap: pretty; }
+
+/* Idiomas: el bloque blanco va de uno a otro, como las opciones de la aplicación */
+.cabecera { display: flex; justify-content: flex-end; padding-block: 24px; }
+.idiomas { position: relative; display: grid; grid-template-columns: repeat(3, 76px); border: 1px solid var(--borde); overflow: hidden; }
+.idiomas::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 76px; background: var(--blanco); transform: translateX(calc(var(--i, 0) * 76px)); }
+.con-movimiento .idiomas::before { transition: transform .36s var(--suave); }
+.idiomas button { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0; border: 0; background: none; color: var(--gris); font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; transition: color .2s; }
+.idiomas button:hover { color: var(--blanco); }
+.idiomas button[aria-pressed="true"] { color: var(--negro); }
+.idiomas button:focus-visible { outline-offset: -4px; }
+.idiomas button[aria-pressed="true"]:focus-visible { outline-color: var(--negro); }
+.idiomas svg { width: 24px; height: 16px; outline: 1px solid var(--borde); }
+
+/* El nombre: la barra cruza y lo va descubriendo */
+.nombre { position: relative; aspect-ratio: 205.44 / 36; margin-block: clamp(56px, 13vh, 150px) clamp(40px, 8vh, 80px); }
+.nombre svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--blanco); overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .nombre .letras { animation: descubrir 1.05s .15s var(--cruce) both; }
+  .nombre .barra { animation: cruzar 1.05s .15s var(--cruce) both; }
+}
+@keyframes descubrir {
+  from { clip-path: polygon(108.51% 0, 120% 0, 120% 100%, 100% 100%); }
+  to { clip-path: polygon(13.38% 0, 120% 0, 120% 100%, 4.87% 100%); }
+}
+@keyframes cruzar { from { transform: translateX(95.13%); } to { transform: none; } }
+
+.entrada { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 32px clamp(32px, 6vw, 96px); align-items: start; padding-bottom: clamp(80px, 14vh, 150px); }
+.entrada > p { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.45; max-width: 30em; }
+
+/* El botón: el mismo de la aplicación. El blanco es la barra del logo, estirada */
+.boton { --k: 15.54px; position: relative; display: grid; place-items: center; height: 64px; box-shadow: inset 0 0 0 1px var(--blanco); font-size: 18px; font-weight: 600; text-decoration: none; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.boton span { grid-area: 1 / 1; }
+.boton .blanco { position: absolute; inset: 0; display: grid; place-items: center; background: var(--blanco); color: var(--negro); clip-path: polygon(-20px 0, calc(100% + 40px) 0, calc(100% + 20px) 100%, -40px 100%); }
+.boton .eco { position: absolute; left: 0; top: 25%; width: 9px; height: 50%; background: var(--blanco); transform: skewX(-25.9deg); opacity: 0; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .boton .blanco { transition: clip-path .22s var(--salida); }
+  .boton:hover .blanco { clip-path: polygon(-20px 0, calc(100% - 14px + var(--k)) 0, calc(100% - 14px - var(--k)) 100%, -40px 100%); }
+}
+.boton:active { background: #171717; }
+.ficha { margin-top: 14px; color: var(--gris); font-size: 15px; }
+
+.uso { display: grid; grid-template-columns: minmax(0, 400px) 1fr; gap: 48px clamp(32px, 8vw, 120px); align-items: center; padding-block: clamp(24px, 6vh, 64px) clamp(80px, 14vh, 150px); }
+.uso img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); }
+.uso ol { list-style: none; padding: 0; margin: 32px 0; counter-reset: paso; }
+.uso li { counter-increment: paso; display: grid; grid-template-columns: 44px 1fr; padding-block: 16px; font-size: 18px; }
+.uso li::before { content: counter(paso); font: 800 22px/1.3 Syne, sans-serif; }
+.nota { color: var(--gris); font-size: 15px; }
+
+/* El botón a medio llenar, a tamaño de página */
+.quitar { position: relative; overflow: hidden; border-block: 1px solid var(--blanco); }
+.quitar::before { content: ""; position: absolute; inset: 0 -60% 0 42%; background: var(--blanco); transform: skewX(-25.9deg); }
+.quitar .ancho { position: relative; display: grid; grid-template-columns: 42fr 58fr; align-items: center; min-height: 300px; padding-block: 56px; }
+.quitar p { color: var(--negro); font-size: 19px; padding-left: clamp(72px, 9vw, 130px); }
+
+.cambia { padding-block: clamp(80px, 14vh, 150px); }
+.cambia > p { margin-top: 16px; color: var(--gris); }
+.cambia dl { margin-top: 40px; }
+.cambia dl > div { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 6px 32px; padding-block: 20px; border-top: 1px solid var(--linea); }
+.cambia dt { font-size: 18px; font-weight: 600; }
+.cambia dd { color: #c4c4c4; max-width: 62ch; }
+
+footer { border-top: 1px solid var(--linea); }
+footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 32px 48px; }
+footer p + p { color: var(--gris); font-size: 15px; }
+
+@media (max-width: 800px) {
+  .entrada, .uso { grid-template-columns: 1fr; }
+  .nombre { margin-block: 72px 48px; }
+  .uso { gap: 56px; }
+  .uso img { max-width: 360px; }
+  .uso > div { order: -1; }
+  .quitar { background: var(--blanco); color: var(--negro); }
+  .quitar::before { display: none; }
+  .quitar .ancho { grid-template-columns: 1fr; gap: 16px; min-height: 0; }
+  .quitar p { padding-left: 0; }
+  .cambia dl > div { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="cabecera ancho">
+  <div class="idiomas" role="group" aria-label="Idioma" data-a="idioma">
+    <button type="button" data-i="es" lang="es" title="Español"><svg viewBox="0 0 36 24" aria-hidden="true"><path fill="#5c5c5c" d="M0 0h36v24H0z"/><path fill="#ededed" d="M0 6h36v12H0z"/></svg>ES</button>
+    <button type="button" data-i="en" lang="en" title="English"><svg viewBox="0 0 36 24" aria-hidden="true"><path fill="#3c3c3c" d="M0 0h36v24H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 36 24M36 0 0 24"/><path stroke="#7e7e7e" stroke-width="1.8" d="m0 0 36 24M36 0 0 24"/><path stroke="#fff" stroke-width="8" d="M18 0v24M0 12h36"/><path stroke="#7e7e7e" stroke-width="4.6" d="M18 0v24M0 12h36"/></svg>EN</button>
+    <button type="button" data-i="pt" lang="pt-BR" title="Português (Brasil)"><svg viewBox="0 0 36 24" aria-hidden="true"><path fill="#5c5c5c" d="M0 0h36v24H0z"/><path fill="#f2f2f2" d="m18 2.6 15 9.4-15 9.4L3 12z"/><circle cx="18" cy="12" r="5.6" fill="#1c1c1c"/><path fill="none" stroke="#fff" stroke-width="1.3" d="M12.9 10.6q5.7-.7 10.1 3.6"/></svg>PT</button>
+  </div>
+</header>
+
+<main>
+  <div class="ancho">
+    <h1 class="nombre" aria-label="/blink">
+      <svg class="letras" viewBox="-1.46 -3 205.44 36" aria-hidden="true"><path d="M40.96,16.79L37.61,23.69 51.55,23.69C51.7,23.69 51.84,23.69 51.98,23.69 52.04,23.69 52.11,23.69 52.18,23.69 52.25,23.68 52.32,23.68 52.39,23.68 52.45,23.68 52.52,23.68 52.59,23.67 52.65,23.67 52.72,23.67 52.79,23.67 52.92,23.66 53.05,23.65 53.17,23.65 53.3,23.64 53.43,23.63 53.55,23.62 53.67,23.61 53.79,23.6 53.91,23.59 54.03,23.57 54.15,23.56 54.27,23.55 54.38,23.53 54.5,23.52 54.61,23.5 54.72,23.48 54.83,23.47 54.94,23.45 55.05,23.43 55.16,23.41 55.26,23.39 55.37,23.37 55.47,23.35 55.58,23.32 55.68,23.3 55.78,23.28 55.88,23.25 55.97,23.23 56.07,23.2 56.17,23.17 56.26,23.14 56.35,23.12 56.44,23.09 56.54,23.06 56.63,23.02 56.71,22.99 56.8,22.96 56.89,22.93 56.97,22.89 57.06,22.86 57.14,22.82 57.22,22.78 57.3,22.75 57.38,22.71 57.46,22.67 57.54,22.63 57.62,22.59 57.69,22.55 57.77,22.51 57.84,22.46 57.91,22.42 57.99,22.37 58.06,22.33 58.13,22.28 58.19,22.23 58.26,22.18 58.33,22.13 58.39,22.09 58.46,22.03 58.52,21.98 58.58,21.93 58.64,21.88 58.7,21.82 58.76,21.77 58.82,21.71 58.88,21.65 58.94,21.6 58.99,21.54 59.05,21.48 59.1,21.42 59.15,21.35 59.2,21.29 59.25,21.23 59.3,21.16 59.35,21.1 59.4,21.03 59.45,20.97 59.49,20.9 59.54,20.83 59.58,20.76 59.62,20.69 59.67,20.62 59.71,20.54 59.75,20.47 59.79,20.4 59.83,20.32 59.87,20.24 59.9,20.17 59.94,20.09 59.97,20.02 60,19.94 60.03,19.87 60.06,19.8 60.08,19.73 60.11,19.66 60.13,19.59 60.15,19.52 60.17,19.45 60.18,19.39 60.2,19.32 60.21,19.26 60.22,19.19 60.23,19.13 60.24,19.07 60.24,19.01 60.25,18.95 60.25,18.89 60.25,18.83 60.25,18.78 60.24,18.72 60.24,18.66 60.23,18.61 60.22,18.56 60.21,18.5 60.2,18.45 60.18,18.4 60.16,18.35 60.15,18.3 60.13,18.25 60.1,18.21 60.08,18.16 60.05,18.11 60.03,18.07 60,18.02 59.97,17.98 59.93,17.94 59.9,17.9 59.86,17.86 59.82,17.82 59.78,17.78 59.74,17.74 59.69,17.7 59.65,17.66 59.6,17.63 59.55,17.59 59.49,17.56 59.44,17.53 59.38,17.49 59.33,17.46 59.27,17.43 59.21,17.4 59.14,17.37 59.08,17.34 59.01,17.31 58.94,17.29 58.87,17.26 58.8,17.24 58.72,17.21 58.65,17.19 58.57,17.16 58.49,17.14 58.4,17.12 58.32,17.1 58.23,17.08 58.15,17.06 58.06,17.04 57.96,17.02 57.87,17 57.77,16.99 57.68,16.97 57.58,16.95 57.48,16.94 57.37,16.93 57.27,16.91 57.16,16.9 57.05,16.89 56.94,16.88 56.83,16.87 56.71,16.86 56.6,16.85 56.48,16.84 56.36,16.83 56.24,16.83 56.11,16.82 56.05,16.82 55.98,16.81 55.92,16.81 55.86,16.81 55.79,16.81 55.72,16.81 55.66,16.8 55.59,16.8 55.53,16.8 55.46,16.8 55.39,16.8 55.32,16.8 55.25,16.8 55.19,16.79 55.12,16.79 55.05,16.79 54.97,16.79 54.9,16.79L40.96,16.79z M188.69,10.68L203.98,10.68 185.14,19.09 196.24,30 181.62,30 170.89,19 188.69,10.68z M98.03,10.68L109.57,10.68 100.19,30 88.65,30 98.03,10.68z M114.81,10.49L143.67,10.49C143.82,10.49 143.97,10.49 144.12,10.49 144.26,10.49 144.41,10.49 144.55,10.5 144.7,10.5 144.84,10.5 144.98,10.51 145.12,10.51 145.26,10.52 145.4,10.53 145.54,10.53 145.68,10.54 145.81,10.55 145.95,10.56 146.08,10.56 146.22,10.57 146.35,10.58 146.48,10.59 146.61,10.61 146.74,10.62 146.87,10.63 146.99,10.64 147.12,10.66 147.24,10.67 147.37,10.68 147.49,10.7 147.61,10.71 147.73,10.73 147.85,10.75 147.97,10.76 148.09,10.78 148.21,10.8 148.32,10.82 148.44,10.84 148.55,10.86 148.67,10.88 148.78,10.9 148.89,10.92 149,10.94 149.11,10.96 149.22,10.99 149.32,11.01 149.43,11.03 149.53,11.06 149.64,11.08 149.74,11.11 149.84,11.14 149.94,11.16 150.04,11.19 150.14,11.22 150.24,11.25 150.34,11.27 150.43,11.3 150.53,11.33 150.62,11.36 150.71,11.4 150.81,11.43 150.9,11.46 150.99,11.49 151.08,11.52 151.16,11.56 151.25,11.59 151.34,11.63 151.42,11.66 151.5,11.7 151.59,11.73 151.67,11.77 151.75,11.81 151.83,11.85 151.91,11.88 151.98,11.92 152.06,11.96 152.14,12 152.21,12.04 152.28,12.08 152.36,12.13 152.43,12.17 152.5,12.21 152.57,12.25 152.64,12.3 152.7,12.34 152.77,12.39 152.83,12.43 152.9,12.48 152.96,12.52 153.02,12.57 153.08,12.62 153.14,12.66 153.2,12.71 153.26,12.76 153.32,12.81 153.37,12.86 153.43,12.91 153.48,12.96 153.54,13.01 153.59,13.07 153.64,13.12 153.69,13.17 153.74,13.22 153.78,13.28 153.83,13.33 153.88,13.39 153.92,13.44 153.96,13.5 154.01,13.56 154.05,13.61 154.09,13.67 154.13,13.73 154.16,13.79 154.2,13.85 154.24,13.91 154.27,13.97 154.31,14.03 154.34,14.09 154.37,14.15 154.4,14.21 154.43,14.28 154.46,14.34 154.49,14.4 154.52,14.47 154.54,14.53 154.57,14.6 154.59,14.67 154.61,14.73 154.63,14.8 154.65,14.87 154.67,14.93 154.69,15 154.71,15.07 154.72,15.14 154.74,15.21 154.75,15.28 154.77,15.35 154.78,15.42 154.79,15.5 154.8,15.57 154.81,15.64 154.82,15.72 154.82,15.79 154.83,15.86 154.83,15.94 154.84,16.02 154.84,16.09 154.84,16.17 154.84,16.25 154.84,16.32 154.84,16.4 154.84,16.48 154.83,16.56 154.83,16.64 154.82,16.72 154.81,16.8 154.81,16.88 154.8,16.96 154.79,17.05 154.77,17.13 154.76,17.21 154.75,17.3 154.73,17.38 154.72,17.47 154.7,17.55 154.68,17.64 154.66,17.72 154.64,17.81 154.62,17.9 154.6,17.98 154.58,18.07 154.55,18.16 154.53,18.25 154.5,18.34 154.47,18.43 154.45,18.52 154.42,18.61 154.39,18.71 154.35,18.8 154.32,18.89 154.29,18.98 154.25,19.08 154.22,19.17 154.18,19.27 154.14,19.36 154.1,19.46 154.06,19.55 154.02,19.65 153.98,19.75 153.93,19.85 153.89,19.95 153.84,20.04 153.79,20.14 153.75,20.24L149.01,30 137.47,30 141.49,21.72C141.51,21.67 141.54,21.61 141.56,21.56 141.59,21.5 141.61,21.45 141.64,21.4 141.66,21.34 141.68,21.29 141.71,21.24 141.73,21.18 141.75,21.13 141.77,21.08 141.79,21.03 141.81,20.98 141.83,20.93 141.85,20.88 141.87,20.83 141.89,20.78 141.91,20.73 141.92,20.68 141.94,20.63 141.95,20.59 141.97,20.54 141.98,20.49 142,20.44 142.01,20.4 142.03,20.35 142.04,20.3 142.05,20.26 142.06,20.21 142.08,20.17 142.09,20.12 142.1,20.08 142.11,20.04 142.12,19.99 142.12,19.95 142.13,19.91 142.14,19.86 142.15,19.82 142.16,19.78 142.16,19.74 142.17,19.7 142.18,19.61 142.19,19.53 142.19,19.45 142.2,19.38 142.2,19.3 142.2,19.22 142.2,19.15 142.19,19.08 142.18,19.01 142.18,18.94 142.17,18.87 142.15,18.8 142.14,18.73 142.12,18.67 142.1,18.6 142.08,18.54 142.06,18.48 142.04,18.42 142.01,18.36 141.98,18.3 141.95,18.24 141.92,18.19 141.88,18.13 141.85,18.08 141.81,18.03 141.77,17.98 141.72,17.93 141.68,17.88 141.63,17.83 141.58,17.78 141.53,17.74 141.48,17.69 141.42,17.65 141.36,17.61 141.31,17.57 141.24,17.53 141.18,17.49 141.11,17.45 141.05,17.42 140.98,17.38 140.91,17.35 140.83,17.31 140.76,17.28 140.68,17.25 140.6,17.22 140.52,17.19 140.43,17.16 140.34,17.14 140.26,17.11 140.17,17.09 140.07,17.06 139.98,17.04 139.88,17.02 139.78,17 139.69,16.98 139.58,16.96 139.48,16.94 139.37,16.93 139.26,16.91 139.15,16.9 139.04,16.88 138.92,16.87 138.81,16.86 138.69,16.85 138.57,16.84 138.44,16.83 138.38,16.83 138.32,16.82 138.25,16.82 138.19,16.82 138.13,16.81 138.06,16.81 138,16.81 137.93,16.8 137.86,16.8 137.8,16.8 137.73,16.8 137.66,16.8 137.59,16.8 137.52,16.8 137.45,16.79 137.38,16.79 137.31,16.79 137.24,16.79L123.29,16.79 116.88,30 105.34,30 114.81,10.49z M167.03,2.8L178.57,2.8 165.36,30 153.82,30 167.03,2.8z M84.45,2.8L95.99,2.8 82.78,30 71.24,30 84.45,2.8z M36.21,2.8L47.75,2.8 44.02,10.49 61.33,10.49C61.48,10.49 61.63,10.49 61.78,10.49 61.93,10.49 62.07,10.49 62.22,10.5 62.36,10.5 62.5,10.5 62.65,10.51 62.79,10.51 62.93,10.52 63.07,10.53 63.2,10.53 63.34,10.54 63.48,10.55 63.61,10.56 63.75,10.56 63.88,10.57 64.01,10.58 64.14,10.59 64.27,10.61 64.4,10.62 64.53,10.63 64.65,10.64 64.78,10.66 64.91,10.67 65.03,10.68 65.15,10.7 65.28,10.71 65.4,10.73 65.52,10.75 65.64,10.76 65.75,10.78 65.87,10.8 65.99,10.82 66.1,10.84 66.22,10.86 66.33,10.88 66.44,10.9 66.55,10.92 66.66,10.94 66.77,10.96 66.88,10.99 66.99,11.01 67.09,11.03 67.2,11.06 67.3,11.08 67.4,11.11 67.5,11.14 67.61,11.16 67.71,11.19 67.8,11.22 67.9,11.25 68,11.27 68.09,11.3 68.19,11.33 68.28,11.36 68.38,11.4 68.47,11.43 68.56,11.46 68.65,11.49 68.74,11.52 68.82,11.56 68.91,11.59 69,11.63 69.08,11.66 69.17,11.7 69.25,11.73 69.33,11.77 69.41,11.81 69.49,11.85 69.57,11.88 69.65,11.92 69.72,11.96 69.8,12 69.87,12.04 69.95,12.08 70.02,12.13 70.09,12.17 70.16,12.21 70.23,12.25 70.3,12.3 70.36,12.34 70.43,12.39 70.5,12.43 70.56,12.48 70.62,12.52 70.68,12.57 70.75,12.62 70.81,12.66 70.87,12.71 70.92,12.76 70.98,12.81 71.04,12.86 71.09,12.91 71.14,12.96 71.2,13.01 71.25,13.07 71.3,13.12 71.35,13.17 71.4,13.22 71.44,13.28 71.49,13.33 71.54,13.39 71.58,13.44 71.63,13.5 71.67,13.56 71.71,13.61 71.75,13.67 71.79,13.73 71.83,13.79 71.86,13.85 71.9,13.91 71.93,13.97 71.97,14.03 72,14.09 72.03,14.15 72.07,14.21 72.1,14.28 72.12,14.34 72.15,14.4 72.18,14.47 72.2,14.53 72.23,14.6 72.25,14.67 72.27,14.73 72.3,14.8 72.32,14.87 72.34,14.93 72.35,15 72.37,15.07 72.39,15.14 72.4,15.21 72.42,15.28 72.43,15.35 72.44,15.42 72.45,15.5 72.46,15.57 72.47,15.64 72.48,15.72 72.48,15.79 72.49,15.86 72.5,15.94 72.5,16.02 72.5,16.09 72.5,16.17 72.5,16.25 72.5,16.32 72.5,16.4 72.5,16.48 72.49,16.56 72.49,16.64 72.48,16.72 72.48,16.8 72.47,16.88 72.46,16.96 72.45,17.05 72.44,17.13 72.42,17.21 72.41,17.3 72.4,17.38 72.38,17.47 72.36,17.55 72.35,17.64 72.33,17.72 72.31,17.81 72.29,17.9 72.26,17.98 72.24,18.07 72.22,18.16 72.19,18.25 72.16,18.34 72.14,18.43 72.11,18.52 72.08,18.61 72.05,18.71 72.01,18.8 71.98,18.89 71.95,18.98 71.91,19.08 71.88,19.17 71.84,19.27 71.8,19.36 71.76,19.46 71.72,19.55 71.68,19.65 71.64,19.75 71.59,19.85 71.55,19.95 71.5,20.04 71.46,20.14 71.41,20.24 71.36,20.34 71.31,20.44 71.26,20.54 71.21,20.64 71.16,20.74 71.11,20.83 71.05,20.93 71,21.03 70.95,21.12 70.89,21.22 70.84,21.31 70.78,21.41 70.73,21.5 70.67,21.6 70.61,21.69 70.55,21.78 70.5,21.87 70.44,21.96 70.38,22.06 70.32,22.15 70.26,22.24 70.19,22.32 70.13,22.41 70.07,22.5 70.01,22.59 69.94,22.68 69.88,22.76 69.81,22.85 69.75,22.94 69.68,23.02 69.62,23.11 69.55,23.19 69.48,23.27 69.34,23.44 69.2,23.61 69.06,23.77 68.99,23.85 68.92,23.93 68.84,24.01 68.77,24.08 68.7,24.16 68.62,24.24 68.55,24.32 68.47,24.39 68.39,24.47 68.32,24.55 68.24,24.62 68.16,24.7 68.08,24.77 68,24.84 67.92,24.92 67.84,24.99 67.76,25.06 67.68,25.13 67.6,25.2 67.52,25.27 67.43,25.34 67.35,25.41 67.26,25.48 67.18,25.55 67.09,25.62 67.01,25.69 66.92,25.75 66.83,25.82 66.75,25.89 66.66,25.95 66.57,26.02 66.48,26.08 66.39,26.15 66.3,26.21 66.21,26.27 66.12,26.33 66.03,26.4 65.93,26.46 65.84,26.52 65.75,26.58 65.65,26.64 65.56,26.7 65.46,26.76 65.37,26.81 65.27,26.87 65.17,26.93 65.08,26.99 64.98,27.04 64.88,27.1 64.78,27.15 64.68,27.21 64.58,27.26 64.48,27.32 64.38,27.37 64.28,27.42 64.18,27.47 64.07,27.52 63.97,27.58 63.87,27.63 63.76,27.68 63.66,27.72 63.55,27.77 63.45,27.82 63.34,27.87 63.23,27.92 63.12,27.96 63.02,28.01 62.91,28.06 62.8,28.1 62.69,28.15 62.58,28.19 62.47,28.23 62.36,28.28 62.25,28.32 62.13,28.36 62.02,28.4 61.91,28.44 61.79,28.48 61.68,28.52 61.57,28.56 61.45,28.6 61.33,28.64 61.22,28.68 61.1,28.72 60.98,28.75 60.87,28.79 60.75,28.82 60.63,28.86 60.51,28.89 60.39,28.93 60.27,28.96 60.15,29 60.03,29.03 59.91,29.06 59.78,29.09 59.66,29.12 59.54,29.15 59.41,29.18 59.29,29.21 59.16,29.24 59.04,29.27 58.91,29.3 58.79,29.32 58.66,29.35 58.53,29.38 58.4,29.4 58.28,29.43 58.15,29.45 58.02,29.48 57.89,29.5 57.76,29.52 57.63,29.54 57.5,29.57 57.36,29.59 57.23,29.61 57.1,29.63 56.97,29.65 56.83,29.67 56.7,29.69 56.56,29.7 56.43,29.72 56.29,29.74 56.16,29.76 56.02,29.77 55.88,29.79 55.75,29.8 55.61,29.82 55.47,29.83 55.33,29.84 55.19,29.86 55.05,29.87 54.91,29.88 54.77,29.89 54.63,29.9 54.49,29.91 54.35,29.92 54.2,29.93 54.06,29.94 53.92,29.95 53.77,29.95 53.63,29.96 53.48,29.97 53.34,29.97 53.19,29.98 53.04,29.98 52.9,29.99 52.75,29.99 52.6,29.99 52.45,30 52.31,30 52.16,30 52.01,30 51.86,30L23,30 36.21,2.8z M102.61,0.55L114.83,0.55 111.96,6.47 99.74,6.47 102.61,0.55z"/></svg>
+      <svg class="barra" viewBox="-1.46 -3 205.44 36" aria-hidden="true"><path d="M16.03,-3 L26.03,-3 L8.54,33 L-1.46,33 Z"/></svg>
+    </h1>
+    <div class="entrada">
+      <p data-t="intro">Ajustes de Windows para FiveM en un solo programa. Los pones con un botón y los quitas con otro.</p>
+      <div>
+        <a class="boton" id="descargar" href="https://github.com/certifiedmodder/blink/releases/latest/download/blink.exe" download>
+          <span class="debajo" data-t="descargar">Descargar</span>
+          <i class="eco"></i><i class="eco"></i>
+          <span class="blanco" aria-hidden="true"><span class="encima" data-t="descargar">Descargar</span></span>
+        </a>
+        <p class="ficha" data-t="ficha">blink.exe, 0,5 MB. Para Windows 10 y 11.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="uso ancho">
+    <img id="captura" src="blink-es.png" width="888" height="1402" alt="La ventana de Blink con tres ajustes marcados y el botón Aplicar a medio llenar" data-alt="captura" loading="lazy">
+    <div>
+      <h2 data-t="uso">Cómo se usa</h2>
+      <ol>
+        <li data-t="paso1">Abre blink.exe. No hay que instalar nada.</li>
+        <li data-t="paso2">Marca lo que quieras o pulsa Aplicar todo. Windows te pedirá permiso.</li>
+        <li data-t="paso3">Reinicia el PC para que todo haga efecto.</li>
+      </ol>
+      <p class="nota" data-t="aviso">Si Windows dice que no conoce el programa, pulsa «Más información» y luego «Ejecutar de todas formas». Sale porque blink.exe no tiene firma digital.</p>
+    </div>
+  </section>
+
+  <section class="quitar">
+    <div class="ancho">
+      <h2 data-t="quitar">Quitar todo</h2>
+      <p data-t="copia">La primera vez que lo abres, Blink guarda una copia de tus ajustes antes de tocar nada. Cuando quieras volver, pulsa Quitar todo y reinicia: se quedan como estaban.</p>
+    </div>
+  </section>
+
+  <section class="cambia ancho">
+    <h2 data-t="cambia">Qué cambia</h2>
+    <p data-t="partes">Son ocho partes y tú eliges cuáles pones. Todo viene dentro del programa.</p>
+    <dl>
+      <div><dt data-t="t1">Teclado</dt><dd data-t="d1">Repite más rápido la tecla que dejas pulsada, con cuatro opciones. También se nota al escribir.</dd></div>
+      <div><dt data-t="t2">Prioridad del juego</dt><dd data-t="d2">Windows da más prioridad a FiveM y al programa que tienes delante. Netflix y parecidos pueden verse con peor calidad.</dd></div>
+      <div><dt data-t="t3">Red</dt><dd data-t="d3">Cambia cómo envía los datos tu tarjeta de red. Tu PC pasa a llamarse «Internet» en la red. Si la conexión va rara, quítalo y reinicia.</dd></div>
+      <div><dt data-t="t4">Ratón</dt><dd data-t="d4">Quita la aceleración y pone la sensibilidad de Windows en 10.</dd></div>
+      <div><dt data-t="t5">Carpetas compartidas</dt><dd data-t="d5">Cambia cómo se comparten archivos entre tus PC. Puede ir más lento.</dd></div>
+      <div><dt data-t="t6">Grabación y permisos</dt><dd data-t="d6">Apaga la grabación de Windows (Win+G). Las aplicaciones de la Store pierden el acceso a tu ubicación, contactos, fotos y documentos.</dd></div>
+      <div><dt data-t="t7">Aspecto de Windows</dt><dd data-t="d7">Quita sonidos, notificaciones y transparencias, y pone la pantalla al 100 %. Chrome y Edge dejan de usar la gráfica y los vídeos pueden ir peor. También permite ejecutar los scripts de PowerShell de tu PC.</dd></div>
+      <div><dt data-t="t8">Resto</dt><dd data-t="d8">Lo demás que traían los archivos originales. No vas a notar nada.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer><div class="ancho"><p>@certifiedmodder</p><p data-t="oficial">Blink no es un producto oficial de FiveM ni de Rockstar Games.</p></div></footer>
+
+<script>
+const T = {
+  en: {
+    titulo: "/blink, Windows settings for FiveM", idioma: "Language",
+    intro: "Windows settings for FiveM in a single program. One button puts them on, another takes them off.",
+    descargar: "Download", descargando: "Downloading", hecho: "Check your downloads", ficha: "blink.exe, 0.5 MB. For Windows 10 and 11.",
+    captura: "The Blink window with three settings ticked and the Apply button partly filled",
+    uso: "How to use it", paso1: "Open blink.exe. There is nothing to install.", paso2: "Tick what you want or press Apply all. Windows will ask for permission.", paso3: "Restart your PC so everything takes effect.",
+    aviso: "If Windows says it doesn't recognize the program, press “More info” and then “Run anyway”. It shows up because blink.exe has no digital signature.",
+    quitar: "Remove all", copia: "The first time you open it, Blink saves a copy of your settings before touching anything. When you want to go back, press Remove all and restart: they return to how they were.",
+    cambia: "What it changes", partes: "There are eight parts and you choose which ones to apply. Everything comes inside the program.",
+    t1: "Keyboard", d1: "Repeats the key you hold down faster, with four options. You will notice it when typing too.",
+    t2: "Game priority", d2: "Windows gives more priority to FiveM and to the program in front. Netflix and similar may look worse.",
+    t3: "Network", d3: "Changes how your network card sends data. Your PC shows up as “Internet” on the network. If your connection acts up, remove it and restart.",
+    t4: "Mouse", d4: "Turns off acceleration and sets the Windows sensitivity to 10.",
+    t5: "Shared folders", d5: "Changes how files are shared between your PCs. It may be slower.",
+    t6: "Recording and permissions", d6: "Turns off Windows recording (Win+G). Store apps lose access to your location, contacts, photos and documents.",
+    t7: "Windows look", d7: "Removes sounds, notifications and transparency, and sets the display scale to 100%. Chrome and Edge stop using the graphics card, so videos may run worse. It also lets PowerShell scripts saved on your PC run.",
+    t8: "The rest", d8: "Everything else the original files had. You won't notice anything.",
+    oficial: "Blink is not an official product of FiveM or Rockstar Games."
+  },
+  pt: {
+    titulo: "/blink, ajustes do Windows para FiveM", idioma: "Idioma",
+    intro: "Ajustes do Windows para FiveM em um só programa. Você aplica com um botão e remove com outro.",
+    descargar: "Baixar", descargando: "Baixando", hecho: "Veja seus downloads", ficha: "blink.exe, 0,5 MB. Para Windows 10 e 11.",
+    captura: "A janela do Blink com três ajustes marcados e o botão Aplicar cheio até a metade",
+    uso: "Como usar", paso1: "Abra o blink.exe. Não precisa instalar nada.", paso2: "Marque o que quiser ou clique em Aplicar tudo. O Windows vai pedir permissão.", paso3: "Reinicie o PC para que tudo faça efeito.",
+    aviso: "Se o Windows disser que não reconhece o programa, clique em “Mais informações” e depois em “Executar assim mesmo”. Isso aparece porque o blink.exe não tem assinatura digital.",
+    quitar: "Remover tudo", copia: "Na primeira vez que você abre, o Blink guarda uma cópia dos seus ajustes antes de mexer em qualquer coisa. Quando quiser voltar, clique em Remover tudo e reinicie: eles ficam como estavam.",
+    cambia: "O que muda", partes: "São oito partes e você escolhe quais aplicar. Tudo vem dentro do programa.",
+    t1: "Teclado", d1: "Repete mais rápido a tecla que você segura, com quatro opções. Também dá para notar ao digitar.",
+    t2: "Prioridade do jogo", d2: "O Windows dá mais prioridade ao FiveM e ao programa que está na frente. A Netflix e similares podem perder qualidade.",
+    t3: "Rede", d3: "Muda como a sua placa de rede envia os dados. Seu PC passa a se chamar “Internet” na rede. Se a conexão ficar estranha, remova e reinicie.",
+    t4: "Mouse", d4: "Tira a aceleração e põe a sensibilidade do Windows em 10.",
+    t5: "Pastas compartilhadas", d5: "Muda como os arquivos são compartilhados entre seus PCs. Pode ficar mais lento.",
+    t6: "Gravação e permissões", d6: "Desliga a gravação do Windows (Win+G). Os aplicativos da Store perdem o acesso à sua localização, contatos, fotos e documentos.",
+    t7: "Aparência do Windows", d7: "Tira sons, notificações e transparências, e põe a tela em 100% de escala. O Chrome e o Edge deixam de usar a placa de vídeo e os vídeos podem rodar pior. Também permite executar os scripts do PowerShell salvos no seu PC.",
+    t8: "Resto", d8: "O resto que vinha nos arquivos originais. Você não vai notar nada.",
+    oficial: "O Blink não é um produto oficial do FiveM nem da Rockstar Games."
+  }
+};
+const $$ = s => [...document.querySelectorAll(s)], raiz = document.documentElement;
+// El español es lo que ya hay escrito en la página
+T.es = { titulo: document.title, idioma: "Idioma", descargando: "Descargando", hecho: "Mira en tus descargas", captura: document.getElementById("captura").alt };
+for (const e of $$("[data-t]")) T.es[e.dataset.t] = e.textContent;
+const orden = ["es", "en", "pt"];
+let idioma;
+function poner(i) {
+  idioma = i; const t = T[i];
+  raiz.lang = i === "pt" ? "pt-BR" : i; document.title = t.titulo;
+  for (const e of $$("[data-t]")) if (!(moviendo && e.dataset.t === "descargar")) e.textContent = t[e.dataset.t];
+  const c = document.getElementById("captura"); c.alt = t.captura; c.src = `blink-${i}.png`;
+  const g = document.querySelector(".idiomas"); g.setAttribute("aria-label", t.idioma); g.style.setProperty("--i", orden.indexOf(i));
+  for (const b of g.children) b.setAttribute("aria-pressed", b.dataset.i === i);
+}
+let moviendo = false;
+let guardado = null; try { guardado = localStorage.getItem("idioma"); } catch {}
+poner(orden.includes(guardado) ? guardado : (navigator.languages || []).map(l => l.slice(0, 2)).find(l => orden.includes(l)) || "en");
+requestAnimationFrame(() => requestAnimationFrame(() => { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("con-movimiento"); }));
+for (const b of $$(".idiomas button")) b.onclick = () => { poner(b.dataset.i); try { localStorage.setItem("idioma", b.dataset.i); } catch {} };
+
+// El botón: el blanco se recoge en la barra, salta y se abre otra vez. La descarga va por su cuenta, sin esperar.
+const boton = document.getElementById("descargar"), blanco = boton.querySelector(".blanco"), debajo = boton.querySelector(".debajo"), encima = boton.querySelector(".encima"), ecos = $$(".boton .eco");
+const SALIDA = "cubic-bezier(.23,1,.32,1)", CRUCE = "cubic-bezier(.77,0,.175,1)", espera = ms => new Promise(r => setTimeout(r, ms));
+const forma = (a, b, alto) => { const k = 15.54 * alto, y = (1 - alto) * 50; return `polygon(calc(${a} + ${k}px) ${y}%, calc(${b} + ${k}px) ${y}%, calc(${b} - ${k}px) ${100 - y}%, calc(${a} - ${k}px) ${100 - y}%)`; };
+const LLENO = forma("0% - 36px", "100% + 36px", 1), IZQ = forma("0% + 28px", "0% + 37px", .5), MEDIO = forma("50% - 14px", "50% + 14px", .5), DER = forma("100% - 37px", "100% - 28px", .5);
+boton.addEventListener("click", async () => {
+  if (moviendo) return;
+  moviendo = true;
+  const t = T[idioma];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { debajo.textContent = encima.textContent = t.hecho; await espera(3000); }
+  else {
+    const mover = (pasos, duration, easing) => blanco.animate(pasos.map(clipPath => ({ clipPath, easing })), { duration, fill: "forwards" }).finished;
+    debajo.textContent = t.descargando;
+    await mover([LLENO, IZQ], 320, CRUCE);
+    encima.textContent = t.descargando;
+    await espera(60);
+    const an = boton.clientWidth - 65;
+    ecos.forEach((e, i) => e.animate([{ transform: "translateX(28px) skewX(-25.9deg)", opacity: 0 }, { opacity: i ? .2 : .45, offset: .5 }, { transform: `translateX(${28 + an}px) skewX(-25.9deg)`, opacity: 0 }], { duration: 480, delay: 45 * (i + 1), easing: CRUCE }));
+    await mover([IZQ, DER], 480, CRUCE);
+    encima.textContent = t.hecho;
+    debajo.style.opacity = 0;
+    await mover([DER, LLENO], 380, SALIDA);
+    await espera(2600);
+  }
+  moviendo = false;
+  debajo.style.opacity = ""; debajo.textContent = encima.textContent = T[idioma].descargar;
+  blanco.getAnimations().forEach(a => a.cancel());
+});
+</script>
+</body>
+</html>
