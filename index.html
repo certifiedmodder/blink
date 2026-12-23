@@ -25,6 +25,7 @@
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--negro); color: var(--blanco); -webkit-text-size-adjust: 100%; }
 body { font: 400 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+main { overflow-x: clip; } /* la barra del nombre empieza fuera por la derecha: sin esto, el movil ensancha la pagina */
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--blanco); outline-offset: 4px; }
 .ancho { max-width: 1120px; margin-inline: auto; padding-inline: var(--lado); }
